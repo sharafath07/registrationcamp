@@ -2,6 +2,35 @@ const API_URL = import.meta.env.VITE_API_URL;
 
 const form = document.getElementById("regForm");
 
+const departments = [
+    "Physics",
+    "Botany",
+    "Mathematics",
+    "Chemistry",
+    "Zoology",
+    "Geology",
+    "Computer Science",
+    "B.Com Finance (Aided)",
+    "B.Com Finance (Self 1)",
+    "B.Com Finance (Self 2)",
+    "B.Com CA (Self)",
+    "Psychology (Aided)",
+    "Psychology (Self)",
+    "BBA (Aided)",
+    "BBA (Self)",
+    "BCA (Self)",
+    "Statistics",
+    "Multimedia",
+    "BA Arabic",
+    "English (Aided)",
+    "English (SF)",
+    "Sociology",
+    "Malayalam",
+    "Economics",
+    "BVoc IT",
+    "Bvoc Auto",
+];
+
 // Validation rules
 const rules = {
 
@@ -10,30 +39,30 @@ const rules = {
             ? ""
             : "Enter your full name.",
 
-    phone: (value) =>
-        /^[0-9]{10}$/.test(value)
-            ? ""
-            : "Enter a 10-digit phone number.",
-
     department: (value) =>
-        value
+        departments.includes(value)
             ? ""
             : "Select your department.",
 
-    year: (value) =>
-        value
+    contactNumber: (value) =>
+        /^[0-9]{10}$/.test(value)
             ? ""
-            : "Select your year of study.",
+            : "Enter a 10-digit contact number.",
 
     parentName: (value) =>
         value.trim().length >= 2
             ? ""
             : "Enter your parent's name.",
 
-    parentPhone: (value) =>
+    parentPhoneNumber: (value) =>
         /^[0-9]{10}$/.test(value)
             ? ""
-            : "Enter a 10-digit contact number."
+            : "Enter a 10-digit parent phone number.",
+
+    parentAlternatePhoneNumber: (value) =>
+        /^[0-9]{10}$/.test(value)
+            ? ""
+            : "Enter a 10-digit alternate phone number."
 
 };
 

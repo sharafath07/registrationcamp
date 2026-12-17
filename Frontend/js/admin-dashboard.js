@@ -9,8 +9,8 @@ if (!token) {
 // Elements
 const table = document.getElementById("registrationTable");
 const total = document.getElementById("totalRegistrations");
-const bvocCount = document.getElementById("bvocCount");
-const bcaCount = document.getElementById("bcaCount");
+const departmentsCount = document.getElementById("departmentsCount");
+const alternateContactsCount = document.getElementById("alternateContactsCount");
 
 const downloadButton =
     document.getElementById("downloadButton");
@@ -84,21 +84,21 @@ function displayRegistrations() {
             const row =
                 document.createElement("tr");
 
-            row.innerHTML = `
-                <td>${index + 1}</td>
+            const values = [
+                index + 1,
+                registration.fullName,
+                registration.department,
+                registration.contactNumber,
+                registration.parentName,
+                registration.parentPhoneNumber,
+                registration.parentAlternatePhoneNumber,
+            ];
 
-                <td>${registration.fullName}</td>
-
-                <td>${registration.phone}</td>
-
-                <td>${registration.department}</td>
-
-                <td>${registration.year}</td>
-
-                <td>${registration.parentName}</td>
-
-                <td>${registration.parentPhone}</td>
-            `;
+            values.forEach((value) => {
+                const cell = document.createElement("td");
+                cell.textContent = String(value ?? "");
+                row.appendChild(cell);
+            });
 
             table.appendChild(row);
 
@@ -114,17 +114,13 @@ function updateStatistics() {
     total.textContent =
         registrations.length;
 
-    bvocCount.textContent =
-        registrations.filter(
-            registration =>
-                registration.department === "BVoc SD"
-        ).length;
+    departmentsCount.textContent = new Set(
+        registrations.map((registration) => registration.department)
+    ).size;
 
-    bcaCount.textContent =
-        registrations.filter(
-            registration =>
-                registration.department === "BCA"
-        ).length;
+    alternateContactsCount.textContent = registrations.filter(
+        (registration) => Boolean(registration.parentAlternatePhoneNumber)
+    ).length;
 
 }
 
@@ -135,12 +131,12 @@ downloadButton.addEventListener(
     () => {
 
         const headers = [
-            "Student Name",
-            "Phone",
+            "Full Name",
             "Department",
-            "Year",
+            "Contact Number",
             "Parent Name",
-            "Parent Phone"
+            "Parent's Phone Number",
+            "Parent's Alternate Phone Number",
         ];
 
         const rows =
@@ -148,11 +144,11 @@ downloadButton.addEventListener(
                 registration => [
 
                     registration.fullName,
-                    registration.phone,
                     registration.department,
-                    registration.year,
+                    registration.contactNumber,
                     registration.parentName,
-                    registration.parentPhone
+                    registration.parentPhoneNumber,
+                    registration.parentAlternatePhoneNumber
 
                 ]
             );

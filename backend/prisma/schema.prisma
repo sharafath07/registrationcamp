@@ -10,17 +10,17 @@ datasource db {
 model Registration {
   id          Int      @id @default(autoincrement())
 
-  fullName    String
-  phone       String @unique
-  department  String
-  year        String
+  fullName                   String
+  contactNumber              String
+  department                 String
 
-  parentName  String
-  parentPhone String
+  parentName                 String
+  parentPhoneNumber          String
+  parentAlternatePhoneNumber String @default("")
 
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  @@index([phone])
+  @@index([contactNumber])
   @@index([department])
 }
