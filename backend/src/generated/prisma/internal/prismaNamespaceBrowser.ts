@@ -73,11 +73,11 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 export const RegistrationScalarFieldEnum = {
   id: 'id',
   fullName: 'fullName',
-  phone: 'phone',
+  contactNumber: 'contactNumber',
   department: 'department',
-  year: 'year',
   parentName: 'parentName',
-  parentPhone: 'parentPhone',
+  parentPhoneNumber: 'parentPhoneNumber',
+  parentAlternatePhoneNumber: 'parentAlternatePhoneNumber',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

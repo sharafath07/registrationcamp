@@ -40,20 +40,9 @@
         <div class="grid">
 
           <div class="field full">
-            <label for="fullName">Full name</label>
+            <label for="fullName">Full Name</label>
 
-            <input type="text" id="fullName" name="fullName" placeholder="e.g. Priya Sharma" autocomplete="name"
-              required>
-
-            <span class="error"></span>
-          </div>
-
-
-          <div class="field full">
-            <label for="phone">Phone number</label>
-
-            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" inputmode="numeric"
-              maxlength="10" pattern="[0-9]{10}" autocomplete="tel" required>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
 
             <span class="error"></span>
           </div>
@@ -64,39 +53,44 @@
             <label for="department">Department</label>
 
             <select id="department" name="department" required>
-
-              <option value="" disabled selected>
-                Select department
-              </option>
-
-              <option value="BVoc SD">BVoc SD</option>
-              <option value="BCA">BCA</option>
-
+              <option value="" disabled selected>Select Department</option>
+              <option value="Physics">Physics</option>
+              <option value="Botany">Botany</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Zoology">Zoology</option>
+              <option value="Geology">Geology</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="B.Com Finance (Aided)">B.Com Finance (Aided)</option>
+              <option value="B.Com Finance (Self 1)">B.Com Finance (Self 1)</option>
+              <option value="B.Com Finance (Self 2)">B.Com Finance (Self 2)</option>
+              <option value="B.Com CA (Self)">B.Com CA (Self)</option>
+              <option value="Psychology (Aided)">Psychology (Aided)</option>
+              <option value="Psychology (Self)">Psychology (Self)</option>
+              <option value="BBA (Aided)">BBA (Aided)</option>
+              <option value="BBA (Self)">BBA (Self)</option>
+              <option value="BCA (Self)">BCA (Self)</option>
+              <option value="Statistics">Statistics</option>
+              <option value="Multimedia">Multimedia</option>
+              <option value="BA Arabic">BA Arabic</option>
+              <option value="English (Aided)">English (Aided)</option>
+              <option value="English (SF)">English (SF)</option>
+              <option value="Sociology">Sociology</option>
+              <option value="Malayalam">Malayalam</option>
+              <option value="Economics">Economics</option>
+              <option value="BVoc IT">BVoc IT</option>
+              <option value="Bvoc Auto">Bvoc Auto</option>
             </select>
 
             <span class="error"></span>
 
           </div>
 
-
-          <div class="field">
-
-            <label for="year">Year of study</label>
-
-            <select id="year" name="year" required>
-
-              <option value="" disabled selected>
-                Select year
-              </option>
-
-              <option value="1">1st year</option>
-              <option value="2">2nd year</option>
-              <option value="3">3rd year</option>
-
-            </select>
-
+          <div class="field full">
+            <label for="contactNumber">Contact Number</label>
+            <input type="tel" id="contactNumber" name="contactNumber" inputmode="numeric" maxlength="10"
+              pattern="[0-9]{10}" autocomplete="tel" required>
             <span class="error"></span>
-
           </div>
 
         </div>
@@ -112,11 +106,8 @@
 
           <div class="field full">
 
-            <label for="parentName">
-              Parent's name
-            </label>
-
-            <input type="text" id="parentName" name="parentName" placeholder="e.g. Rajesh Sharma" required>
+            <label for="parentName">Parent Name</label>
+            <input type="text" id="parentName" name="parentName" required>
 
             <span class="error"></span>
 
@@ -125,21 +116,18 @@
 
           <div class="field full">
 
-            <label for="parentPhone">
-              Parent's contact number
-            </label>
-
-            <input type="tel" id="parentPhone" name="parentPhone" placeholder="10-digit mobile number"
-              inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required>
-
-            <span class="hint">
-              We'll call this number only about the camp.
-            </span>
-
+            <label for="parentPhoneNumber">Parent's Phone Number</label>
+            <input type="tel" id="parentPhoneNumber" name="parentPhoneNumber" inputmode="numeric" maxlength="10"
+              pattern="[0-9]{10}" required>
             <span class="error"></span>
-
           </div>
 
+          <div class="field full">
+            <label for="parentAlternatePhoneNumber">Parent's Alternate Phone Number</label>
+            <input type="tel" id="parentAlternatePhoneNumber" name="parentAlternatePhoneNumber" inputmode="numeric"
+              maxlength="10" pattern="[0-9]{10}" required>
+            <span class="error"></span>
+          </div>
         </div>
 
       </fieldset>

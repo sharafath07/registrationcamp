@@ -37,11 +37,11 @@ export type RegistrationSumAggregateOutputType = {
 export type RegistrationMinAggregateOutputType = {
   id: number | null
   fullName: string | null
-  phone: string | null
+  contactNumber: string | null
   department: string | null
-  year: string | null
   parentName: string | null
-  parentPhone: string | null
+  parentPhoneNumber: string | null
+  parentAlternatePhoneNumber: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -49,11 +49,11 @@ export type RegistrationMinAggregateOutputType = {
 export type RegistrationMaxAggregateOutputType = {
   id: number | null
   fullName: string | null
-  phone: string | null
+  contactNumber: string | null
   department: string | null
-  year: string | null
   parentName: string | null
-  parentPhone: string | null
+  parentPhoneNumber: string | null
+  parentAlternatePhoneNumber: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -61,11 +61,11 @@ export type RegistrationMaxAggregateOutputType = {
 export type RegistrationCountAggregateOutputType = {
   id: number
   fullName: number
-  phone: number
+  contactNumber: number
   department: number
-  year: number
   parentName: number
-  parentPhone: number
+  parentPhoneNumber: number
+  parentAlternatePhoneNumber: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -83,11 +83,11 @@ export type RegistrationSumAggregateInputType = {
 export type RegistrationMinAggregateInputType = {
   id?: true
   fullName?: true
-  phone?: true
+  contactNumber?: true
   department?: true
-  year?: true
   parentName?: true
-  parentPhone?: true
+  parentPhoneNumber?: true
+  parentAlternatePhoneNumber?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,11 +95,11 @@ export type RegistrationMinAggregateInputType = {
 export type RegistrationMaxAggregateInputType = {
   id?: true
   fullName?: true
-  phone?: true
+  contactNumber?: true
   department?: true
-  year?: true
   parentName?: true
-  parentPhone?: true
+  parentPhoneNumber?: true
+  parentAlternatePhoneNumber?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -107,11 +107,11 @@ export type RegistrationMaxAggregateInputType = {
 export type RegistrationCountAggregateInputType = {
   id?: true
   fullName?: true
-  phone?: true
+  contactNumber?: true
   department?: true
-  year?: true
   parentName?: true
-  parentPhone?: true
+  parentPhoneNumber?: true
+  parentAlternatePhoneNumber?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -206,11 +206,11 @@ export type RegistrationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type RegistrationGroupByOutputType = {
   id: number
   fullName: string
-  phone: string
+  contactNumber: string
   department: string
-  year: string
   parentName: string
-  parentPhone: string
+  parentPhoneNumber: string
+  parentAlternatePhoneNumber: string
   createdAt: Date
   updatedAt: Date
   _count: RegistrationCountAggregateOutputType | null
@@ -241,11 +241,11 @@ export type RegistrationWhereInput = {
   NOT?: Prisma.RegistrationWhereInput | Prisma.RegistrationWhereInput[]
   id?: Prisma.IntFilter<"Registration"> | number
   fullName?: Prisma.StringFilter<"Registration"> | string
-  phone?: Prisma.StringFilter<"Registration"> | string
+  contactNumber?: Prisma.StringFilter<"Registration"> | string
   department?: Prisma.StringFilter<"Registration"> | string
-  year?: Prisma.StringFilter<"Registration"> | string
   parentName?: Prisma.StringFilter<"Registration"> | string
-  parentPhone?: Prisma.StringFilter<"Registration"> | string
+  parentPhoneNumber?: Prisma.StringFilter<"Registration"> | string
+  parentAlternatePhoneNumber?: Prisma.StringFilter<"Registration"> | string
   createdAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
 }
@@ -253,11 +253,11 @@ export type RegistrationWhereInput = {
 export type RegistrationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  year?: Prisma.SortOrder
   parentName?: Prisma.SortOrder
-  parentPhone?: Prisma.SortOrder
+  parentPhoneNumber?: Prisma.SortOrder
+  parentAlternatePhoneNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -268,11 +268,11 @@ export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.RegistrationWhereInput[]
   NOT?: Prisma.RegistrationWhereInput | Prisma.RegistrationWhereInput[]
   fullName?: Prisma.StringFilter<"Registration"> | string
-  phone?: Prisma.StringFilter<"Registration"> | string
+  contactNumber?: Prisma.StringFilter<"Registration"> | string
   department?: Prisma.StringFilter<"Registration"> | string
-  year?: Prisma.StringFilter<"Registration"> | string
   parentName?: Prisma.StringFilter<"Registration"> | string
-  parentPhone?: Prisma.StringFilter<"Registration"> | string
+  parentPhoneNumber?: Prisma.StringFilter<"Registration"> | string
+  parentAlternatePhoneNumber?: Prisma.StringFilter<"Registration"> | string
   createdAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
 }, "id">
@@ -280,11 +280,11 @@ export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
 export type RegistrationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  year?: Prisma.SortOrder
   parentName?: Prisma.SortOrder
-  parentPhone?: Prisma.SortOrder
+  parentPhoneNumber?: Prisma.SortOrder
+  parentAlternatePhoneNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RegistrationCountOrderByAggregateInput
@@ -300,22 +300,22 @@ export type RegistrationScalarWhereWithAggregatesInput = {
   NOT?: Prisma.RegistrationScalarWhereWithAggregatesInput | Prisma.RegistrationScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Registration"> | number
   fullName?: Prisma.StringWithAggregatesFilter<"Registration"> | string
-  phone?: Prisma.StringWithAggregatesFilter<"Registration"> | string
+  contactNumber?: Prisma.StringWithAggregatesFilter<"Registration"> | string
   department?: Prisma.StringWithAggregatesFilter<"Registration"> | string
-  year?: Prisma.StringWithAggregatesFilter<"Registration"> | string
   parentName?: Prisma.StringWithAggregatesFilter<"Registration"> | string
-  parentPhone?: Prisma.StringWithAggregatesFilter<"Registration"> | string
+  parentPhoneNumber?: Prisma.StringWithAggregatesFilter<"Registration"> | string
+  parentAlternatePhoneNumber?: Prisma.StringWithAggregatesFilter<"Registration"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Registration"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Registration"> | Date | string
 }
 
 export type RegistrationCreateInput = {
   fullName: string
-  phone: string
+  contactNumber: string
   department: string
-  year: string
   parentName: string
-  parentPhone: string
+  parentPhoneNumber: string
+  parentAlternatePhoneNumber?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -323,22 +323,22 @@ export type RegistrationCreateInput = {
 export type RegistrationUncheckedCreateInput = {
   id?: number
   fullName: string
-  phone: string
+  contactNumber: string
   department: string
-  year: string
   parentName: string
-  parentPhone: string
+  parentPhoneNumber: string
+  parentAlternatePhoneNumber?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RegistrationUpdateInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  contactNumber?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
-  year?: Prisma.StringFieldUpdateOperationsInput | string
   parentName?: Prisma.StringFieldUpdateOperationsInput | string
-  parentPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  parentPhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  parentAlternatePhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -346,11 +346,11 @@ export type RegistrationUpdateInput = {
 export type RegistrationUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  contactNumber?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
-  year?: Prisma.StringFieldUpdateOperationsInput | string
   parentName?: Prisma.StringFieldUpdateOperationsInput | string
-  parentPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  parentPhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  parentAlternatePhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -358,22 +358,22 @@ export type RegistrationUncheckedUpdateInput = {
 export type RegistrationCreateManyInput = {
   id?: number
   fullName: string
-  phone: string
+  contactNumber: string
   department: string
-  year: string
   parentName: string
-  parentPhone: string
+  parentPhoneNumber: string
+  parentAlternatePhoneNumber?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type RegistrationUpdateManyMutationInput = {
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  contactNumber?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
-  year?: Prisma.StringFieldUpdateOperationsInput | string
   parentName?: Prisma.StringFieldUpdateOperationsInput | string
-  parentPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  parentPhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  parentAlternatePhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -381,11 +381,11 @@ export type RegistrationUpdateManyMutationInput = {
 export type RegistrationUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  contactNumber?: Prisma.StringFieldUpdateOperationsInput | string
   department?: Prisma.StringFieldUpdateOperationsInput | string
-  year?: Prisma.StringFieldUpdateOperationsInput | string
   parentName?: Prisma.StringFieldUpdateOperationsInput | string
-  parentPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  parentPhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  parentAlternatePhoneNumber?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -393,11 +393,11 @@ export type RegistrationUncheckedUpdateManyInput = {
 export type RegistrationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  year?: Prisma.SortOrder
   parentName?: Prisma.SortOrder
-  parentPhone?: Prisma.SortOrder
+  parentPhoneNumber?: Prisma.SortOrder
+  parentAlternatePhoneNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -409,11 +409,11 @@ export type RegistrationAvgOrderByAggregateInput = {
 export type RegistrationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  year?: Prisma.SortOrder
   parentName?: Prisma.SortOrder
-  parentPhone?: Prisma.SortOrder
+  parentPhoneNumber?: Prisma.SortOrder
+  parentAlternatePhoneNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -421,11 +421,11 @@ export type RegistrationMaxOrderByAggregateInput = {
 export type RegistrationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   fullName?: Prisma.SortOrder
-  phone?: Prisma.SortOrder
+  contactNumber?: Prisma.SortOrder
   department?: Prisma.SortOrder
-  year?: Prisma.SortOrder
   parentName?: Prisma.SortOrder
-  parentPhone?: Prisma.SortOrder
+  parentPhoneNumber?: Prisma.SortOrder
+  parentAlternatePhoneNumber?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -455,11 +455,11 @@ export type IntFieldUpdateOperationsInput = {
 export type RegistrationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullName?: boolean
-  phone?: boolean
+  contactNumber?: boolean
   department?: boolean
-  year?: boolean
   parentName?: boolean
-  parentPhone?: boolean
+  parentPhoneNumber?: boolean
+  parentAlternatePhoneNumber?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["registration"]>
@@ -467,11 +467,11 @@ export type RegistrationSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type RegistrationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullName?: boolean
-  phone?: boolean
+  contactNumber?: boolean
   department?: boolean
-  year?: boolean
   parentName?: boolean
-  parentPhone?: boolean
+  parentPhoneNumber?: boolean
+  parentAlternatePhoneNumber?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["registration"]>
@@ -479,11 +479,11 @@ export type RegistrationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type RegistrationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   fullName?: boolean
-  phone?: boolean
+  contactNumber?: boolean
   department?: boolean
-  year?: boolean
   parentName?: boolean
-  parentPhone?: boolean
+  parentPhoneNumber?: boolean
+  parentAlternatePhoneNumber?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["registration"]>
@@ -491,16 +491,16 @@ export type RegistrationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type RegistrationSelectScalar = {
   id?: boolean
   fullName?: boolean
-  phone?: boolean
+  contactNumber?: boolean
   department?: boolean
-  year?: boolean
   parentName?: boolean
-  parentPhone?: boolean
+  parentPhoneNumber?: boolean
+  parentAlternatePhoneNumber?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "phone" | "department" | "year" | "parentName" | "parentPhone" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
+export type RegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fullName" | "contactNumber" | "department" | "parentName" | "parentPhoneNumber" | "parentAlternatePhoneNumber" | "createdAt" | "updatedAt", ExtArgs["result"]["registration"]>
 
 export type $RegistrationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Registration"
@@ -508,11 +508,11 @@ export type $RegistrationPayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     fullName: string
-    phone: string
+    contactNumber: string
     department: string
-    year: string
     parentName: string
-    parentPhone: string
+    parentPhoneNumber: string
+    parentAlternatePhoneNumber: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["registration"]>
@@ -940,11 +940,11 @@ export interface Prisma__RegistrationClient<T, Null = never, ExtArgs extends run
 export interface RegistrationFieldRefs {
   readonly id: Prisma.FieldRef<"Registration", 'Int'>
   readonly fullName: Prisma.FieldRef<"Registration", 'String'>
-  readonly phone: Prisma.FieldRef<"Registration", 'String'>
+  readonly contactNumber: Prisma.FieldRef<"Registration", 'String'>
   readonly department: Prisma.FieldRef<"Registration", 'String'>
-  readonly year: Prisma.FieldRef<"Registration", 'String'>
   readonly parentName: Prisma.FieldRef<"Registration", 'String'>
-  readonly parentPhone: Prisma.FieldRef<"Registration", 'String'>
+  readonly parentPhoneNumber: Prisma.FieldRef<"Registration", 'String'>
+  readonly parentAlternatePhoneNumber: Prisma.FieldRef<"Registration", 'String'>
   readonly createdAt: Prisma.FieldRef<"Registration", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Registration", 'DateTime'>
 }
