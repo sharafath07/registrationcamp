@@ -3,6 +3,60 @@ import { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../config/prisma.js";
 import { DEPARTMENTS } from "../constants/departments.js";
 
+const DUPLICATE_CONTACT_MESSAGE =
+    "This contact number is already registered. Please use a different number.";
+
+async function contactNumberExists(contactNumber: string) {
+    const [result] = await prisma.$queryRaw<{ exists: boolean }[]>(
+        Prisma.sql`
+            SELECT EXISTS (
+                SELECT 1
+                FROM "Registration"
+                WHERE BTRIM("contactNumber") = ${contactNumber}
+            ) AS "exists"
+        `
+    );
+
+    return result.exists;
+}
+
+export async function checkContactNumber(
+    req: Request,
+    res: Response
+) {
+    const contactNumber =
+        typeof req.query.contactNumber === "string"
+            ? req.query.contactNumber.trim()
+            : "";
+
+    if (!/^[0-9]{10}$/.test(contactNumber)) {
+        return res.status(400).json({
+            message: "Enter a 10-digit contact number.",
+        });
+    }
+
+    try {
+        const exists = await contactNumberExists(contactNumber);
+
+        if (exists) {
+            return res.status(409).json({
+                available: false,
+                message: DUPLICATE_CONTACT_MESSAGE,
+            });
+        }
+
+        return res.json({
+            available: true,
+        });
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Unable to check this contact number.",
+        });
+    }
+}
+
 export async function createRegistration(
     req: Request,
     res: Response
@@ -58,6 +112,12 @@ export async function createRegistration(
             });
         }
 
+        if (await contactNumberExists(contactNumber)) {
+            return res.status(409).json({
+                message: DUPLICATE_CONTACT_MESSAGE,
+            });
+        }
+
         const registration =
             await prisma.registration.create({
                 data: {
@@ -83,8 +143,7 @@ export async function createRegistration(
             error.code === "P2002"
         ) {
             return res.status(409).json({
-                message:
-                    "This contact number is already registered.",
+            message: DUPLICATE_CONTACT_MESSAGE,
             });
         }
 

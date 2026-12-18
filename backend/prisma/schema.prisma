@@ -11,7 +11,7 @@ model Registration {
   id          Int      @id @default(autoincrement())
 
   fullName                   String
-  contactNumber              String
+  contactNumber              String   @unique
   department                 String
 
   parentName                 String
@@ -21,6 +21,5 @@ model Registration {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  @@index([contactNumber])
   @@index([department])
 }

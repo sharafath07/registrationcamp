@@ -264,18 +264,18 @@ export type RegistrationOrderByWithRelationInput = {
 
 export type RegistrationWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  contactNumber?: string
   AND?: Prisma.RegistrationWhereInput | Prisma.RegistrationWhereInput[]
   OR?: Prisma.RegistrationWhereInput[]
   NOT?: Prisma.RegistrationWhereInput | Prisma.RegistrationWhereInput[]
   fullName?: Prisma.StringFilter<"Registration"> | string
-  contactNumber?: Prisma.StringFilter<"Registration"> | string
   department?: Prisma.StringFilter<"Registration"> | string
   parentName?: Prisma.StringFilter<"Registration"> | string
   parentPhoneNumber?: Prisma.StringFilter<"Registration"> | string
   parentAlternatePhoneNumber?: Prisma.StringFilter<"Registration"> | string
   createdAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Registration"> | Date | string
-}, "id">
+}, "id" | "contactNumber">
 
 export type RegistrationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
