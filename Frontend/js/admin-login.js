@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
 
@@ -7,6 +7,11 @@ loginForm.addEventListener(
     async (event) => {
 
         event.preventDefault();
+
+        if (!API_URL) {
+            loginError.textContent = "Admin login is not configured. Set VITE_API_URL in the frontend environment.";
+            return;
+        }
 
 
         const username =

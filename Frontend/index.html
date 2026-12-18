@@ -22,127 +22,134 @@
 
   <main class="page-shell">
     <section class="event-panel" aria-label="NilaaRe camp details">
-      <div class="event-brand"><span class="brand-mark">NSS</span><span>Farook College (Autonomous)<small>University of Calicut · Units 109 &amp; 140</small></span></div>
-      <div class="event-intro"><span class="eyebrow">7 DAY RESIDENTIAL CAMP · 2026</span><h1>Find your voice.<br><em>Make a difference.</em></h1><p>Join us for NilaaRe, a week of learning, connection and meaningful action.</p></div>
-      <img class="camp-poster" src="./assets/nilaare-camp.jpeg" alt="NilaaRe 7 Day Residential Camp, December 18–24, 2026 at GUPS Pulliyil, Nilambur">
+      <div class="event-brand"><span class="brand-mark">NSS</span><span>Farook College (Autonomous)<small>University of Calicut · Units 109 &amp; 140</small></span><span class="event-badge">DEC 2026</span></div>
+      <div class="event-intro"><span class="eyebrow">7 DAY RESIDENTIAL CAMP · 2026</span>
+        <h1>Find your voice.<br><em>Make a difference.</em></h1>
+        <p>Join us for NilaaRe, a week of learning, connection and meaningful action.</p>
+      </div>
+      <img class="camp-poster" src="./assets/nilaare-camp.jpeg"
+        alt="NilaaRe 7 Day Residential Camp, December 18–24, 2026 at GUPS Pulliyil, Nilambur">
       <div class="event-footer"><span>18—24 December 2026</span><span>GUPS Pulliyil · Nilambur</span></div>
+      <p class="event-caption">A week to learn, connect and leave a lasting impact.</p>
     </section>
 
     <section class="registration-panel">
-      <header class="form-heading"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span><h2>Register for camp</h2><p>Share your details and a parent or guardian contact to reserve your place.</p></header>
+      <header class="form-heading"><span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h2>Register for camp</h2>
+        <p>Share your details and a parent or guardian contact to reserve your place.</p>
+      </header>
+      <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
 
-    <form id="regForm" novalidate>
+      <form id="regForm" novalidate>
 
-      <!-- Student Details -->
-      <fieldset>
-        <legend>Your details</legend>
+        <!-- Student Details -->
+        <fieldset>
+          <legend>Your details</legend>
 
-        <div class="grid">
+          <div class="grid">
 
-          <div class="field full">
-            <label for="fullName">Full Name</label>
+            <div class="field full">
+              <label for="fullName">Full Name</label>
 
-            <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" required>
 
-            <span class="error"></span>
+              <span class="error"></span>
+            </div>
+
+
+            <div class="field">
+
+              <label for="department">Department</label>
+
+              <select id="department" name="department" required>
+                <option value="" disabled selected>Select Department</option>
+                <option value="Physics">Physics</option>
+                <option value="Botany">Botany</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Zoology">Zoology</option>
+                <option value="Geology">Geology</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="B.Com Finance (Aided)">B.Com Finance (Aided)</option>
+                <option value="B.Com Finance (Self 1)">B.Com Finance (Self 1)</option>
+                <option value="B.Com Finance (Self 2)">B.Com Finance (Self 2)</option>
+                <option value="B.Com CA (Self)">B.Com CA (Self)</option>
+                <option value="Psychology (Aided)">Psychology (Aided)</option>
+                <option value="Psychology (Self)">Psychology (Self)</option>
+                <option value="BBA (Aided)">BBA (Aided)</option>
+                <option value="Statistics">Statistics</option>
+                <option value="Multimedia">Multimedia</option>
+                <option value="BA Arabic">BA Arabic</option>
+                <option value="English (Aided)">English (Aided)</option>
+                <option value="English (SF)">English (SF)</option>
+                <option value="Sociology">Sociology</option>
+                <option value="Malayalam">Malayalam</option>
+                <option value="Economics">Economics</option>
+                <option value="BVoc IT">BVoc IT</option>
+                <option value="Bvoc Auto">Bvoc Auto</option>
+              </select>
+
+              <span class="error"></span>
+
+            </div>
+
+            <div class="field full">
+              <label for="contactNumber">Contact Number</label>
+              <input type="tel" id="contactNumber" name="contactNumber" inputmode="numeric" maxlength="20"
+                pattern="[0-9]{10}" autocomplete="tel" required>
+              <span class="error"></span>
+            </div>
+
+          </div>
+        </fieldset>
+
+
+        <!-- Parent / Guardian Details -->
+        <fieldset>
+
+          <legend>Parent or guardian</legend>
+
+          <div class="grid">
+
+            <div class="field full">
+
+              <label for="parentName">Parent Name</label>
+              <input type="text" id="parentName" name="parentName" required>
+
+              <span class="error"></span>
+
+            </div>
+
+
+            <div class="field full">
+
+              <label for="parentPhoneNumber">Parent's Phone Number</label>
+              <input type="tel" id="parentPhoneNumber" name="parentPhoneNumber" inputmode="numeric" maxlength="10"
+                pattern="[0-9]{10}" required>
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="parentAlternatePhoneNumber">Parent's Alternate Phone Number</label>
+              <input type="tel" id="parentAlternatePhoneNumber" name="parentAlternatePhoneNumber" inputmode="numeric"
+                maxlength="10" pattern="[0-9]{10}" required>
+              <span class="error"></span>
+            </div>
           </div>
 
+        </fieldset>
 
-          <div class="field">
 
-            <label for="department">Department</label>
+        <button type="submit">
+          Register for camp
+        </button>
 
-            <select id="department" name="department" required>
-              <option value="" disabled selected>Select Department</option>
-              <option value="Physics">Physics</option>
-              <option value="Botany">Botany</option>
-              <option value="Mathematics">Mathematics</option>
-              <option value="Chemistry">Chemistry</option>
-              <option value="Zoology">Zoology</option>
-              <option value="Geology">Geology</option>
-              <option value="Computer Science">Computer Science</option>
-              <option value="B.Com Finance (Aided)">B.Com Finance (Aided)</option>
-              <option value="B.Com Finance (Self 1)">B.Com Finance (Self 1)</option>
-              <option value="B.Com Finance (Self 2)">B.Com Finance (Self 2)</option>
-              <option value="B.Com CA (Self)">B.Com CA (Self)</option>
-              <option value="Psychology (Aided)">Psychology (Aided)</option>
-              <option value="Psychology (Self)">Psychology (Self)</option>
-              <option value="BBA (Aided)">BBA (Aided)</option>
-              <option value="BBA (Self)">BBA (Self)</option>
-              <option value="BCA (Self)">BCA (Self)</option>
-              <option value="Statistics">Statistics</option>
-              <option value="Multimedia">Multimedia</option>
-              <option value="BA Arabic">BA Arabic</option>
-              <option value="English (Aided)">English (Aided)</option>
-              <option value="English (SF)">English (SF)</option>
-              <option value="Sociology">Sociology</option>
-              <option value="Malayalam">Malayalam</option>
-              <option value="Economics">Economics</option>
-              <option value="BVoc IT">BVoc IT</option>
-              <option value="Bvoc Auto">Bvoc Auto</option>
-            </select>
 
-            <span class="error"></span>
-
-          </div>
-
-          <div class="field full">
-            <label for="contactNumber">Contact Number</label>
-            <input type="tel" id="contactNumber" name="contactNumber" inputmode="numeric" maxlength="20"
-              pattern="[0-9]{10}" autocomplete="tel" required>
-            <span class="error"></span>
-          </div>
-
+        <div class="success" id="success" role="status">
+          You're registered. We'll contact you with camp details soon.
         </div>
-      </fieldset>
 
-
-      <!-- Parent / Guardian Details -->
-      <fieldset>
-
-        <legend>Parent or guardian</legend>
-
-        <div class="grid">
-
-          <div class="field full">
-
-            <label for="parentName">Parent Name</label>
-            <input type="text" id="parentName" name="parentName" required>
-
-            <span class="error"></span>
-
-          </div>
-
-
-          <div class="field full">
-
-            <label for="parentPhoneNumber">Parent's Phone Number</label>
-            <input type="tel" id="parentPhoneNumber" name="parentPhoneNumber" inputmode="numeric" maxlength="10"
-              pattern="[0-9]{10}" required>
-            <span class="error"></span>
-          </div>
-
-          <div class="field full">
-            <label for="parentAlternatePhoneNumber">Parent's Alternate Phone Number</label>
-            <input type="tel" id="parentAlternatePhoneNumber" name="parentAlternatePhoneNumber" inputmode="numeric"
-              maxlength="10" pattern="[0-9]{10}" required>
-            <span class="error"></span>
-          </div>
-        </div>
-
-      </fieldset>
-
-
-      <button type="submit">
-        Register for camp
-      </button>
-
-
-      <div class="success" id="success" role="status">
-        You're registered. We'll contact you with camp details soon.
-      </div>
-
-    </form>
+      </form>
 
     </section>
   </main>

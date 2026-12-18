@@ -1,14 +1,13 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 async function readApiResponse(response) {
     const contentType = response.headers.get("content-type") || "";
 
     if (!contentType.includes("application/json")) {
-        throw new Error(
-            response.ok
-                ? "The server returned an unexpected response. Please try again later."
-                : `The registration server returned an error (${response.status}). Please check the API deployment.`
-        );
+        const message = response.status === 404
+            ? `The registration API route was not found at ${response.url}. Check that the Render service is running the backend app.`
+            : `The registration server returned an unexpected response (${response.status}). Please try again later.`;
+        throw new Error(message);
     }
 
     return response.json();
@@ -157,6 +156,7 @@ form.addEventListener(
     async (event) => {
 
         event.preventDefault();
+        showFormError("");
 
 
         // Validate all fields
@@ -188,7 +188,7 @@ form.addEventListener(
             document.getElementById("contactNumber");
 
         if (!API_URL) {
-            alert("Registration is not configured: the VITE_API_URL environment variable is missing.");
+            showFormError("Registration is not configured. Set VITE_API_URL in the frontend environment.");
             return;
         }
 
@@ -211,10 +211,10 @@ form.addEventListener(
             }
         } catch (error) {
             console.error(error);
-            alert(
+            showFormError(
                 error instanceof Error && error.message !== "Failed to fetch"
                     ? error.message
-                    : "Unable to connect to the server."
+                    : "Unable to connect to the registration server. Please try again shortly."
             );
             return;
         }
@@ -261,7 +261,7 @@ form.addEventListener(
                     return;
                 }
 
-                alert(
+                showFormError(
                     result.message ||
                     "Registration failed."
                 );
@@ -281,14 +281,20 @@ form.addEventListener(
 
             console.error(error);
 
-            alert(
-                "Unable to connect to the server."
-            );
+            showFormError(error instanceof Error && error.message !== "Failed to fetch"
+                ? error.message
+                : "Unable to connect to the registration server. Please try again shortly.");
 
         }
 
     }
 );
+
+function showFormError(message) {
+    const error = document.getElementById("formError");
+    error.textContent = message;
+    error.classList.toggle("visible", Boolean(message));
+}
 
 function showContactNumberError(message) {
     const input = document.getElementById("contactNumber");

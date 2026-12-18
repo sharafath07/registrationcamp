@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
 const token = sessionStorage.getItem("adminToken");
 
@@ -26,6 +26,10 @@ let registrations = [];
 async function loadRegistrations() {
 
     try {
+
+        if (!API_URL) {
+            throw new Error("Admin dashboard is not configured. Set VITE_API_URL in the frontend environment.");
+        }
 
         const response = await fetch(
             `${API_URL}/api/registrations`,
