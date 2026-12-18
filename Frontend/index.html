@@ -20,7 +20,16 @@
 
 <body>
 
-  <main class="page-shell">
+  <div class="loading-screen" id="pageLoader" role="status" aria-live="polite" aria-hidden="false">
+    <div class="loading-card">
+      <span class="loading-mark">N</span>
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <strong id="loadingTitle">Preparing your camp experience</strong>
+      <span id="loadingDescription">Loading NilaaRe registration</span>
+    </div>
+  </div>
+
+  <main class="page-shell" aria-busy="true">
     <section class="event-panel" aria-label="NilaaRe camp details">
       <div class="event-brand"><span class="brand-mark">NSS</span><span>Farook College (Autonomous)<small>University of Calicut · Units 109 &amp; 140</small></span><span class="event-badge">DEC 2026</span></div>
       <div class="event-intro"><span class="eyebrow">7 DAY RESIDENTIAL CAMP · 2026</span>
@@ -95,8 +104,9 @@
 
             <div class="field full">
               <label for="contactNumber">Contact Number</label>
-              <input type="tel" id="contactNumber" name="contactNumber" inputmode="numeric" maxlength="20"
+              <input type="tel" id="contactNumber" name="contactNumber" inputmode="numeric" maxlength="10"
                 pattern="[0-9]{10}" autocomplete="tel" required>
+              <span class="hint">Use a different number from both parent contacts.</span>
               <span class="error"></span>
             </div>
 
@@ -126,6 +136,7 @@
               <label for="parentPhoneNumber">Parent's Phone Number</label>
               <input type="tel" id="parentPhoneNumber" name="parentPhoneNumber" inputmode="numeric" maxlength="10"
                 pattern="[0-9]{10}" required>
+              <span class="hint">This must differ from the student's contact number.</span>
               <span class="error"></span>
             </div>
 
@@ -133,6 +144,7 @@
               <label for="parentAlternatePhoneNumber">Parent's Alternate Phone Number</label>
               <input type="tel" id="parentAlternatePhoneNumber" name="parentAlternatePhoneNumber" inputmode="numeric"
                 maxlength="10" pattern="[0-9]{10}" required>
+              <span class="hint">All three contact numbers must be different.</span>
               <span class="error"></span>
             </div>
           </div>

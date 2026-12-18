@@ -5,7 +5,7 @@ async function readApiResponse(response) {
 
     if (!contentType.includes("application/json")) {
         const message = response.status === 404
-            ? `The registration API route was not found at ${response.url}. Check that the Render service is running the backend app.`
+            ? "The registration API returned 404. Redeploy the Render backend with the repository's Render configuration."
             : `The registration server returned an unexpected response (${response.status}). Please try again later.`;
         throw new Error(message);
     }
@@ -44,6 +44,12 @@ const departments = [
     "Economics",
     "BVoc IT",
     "Bvoc Auto",
+];
+
+const phoneFieldIds = [
+    "contactNumber",
+    "parentPhoneNumber",
+    "parentAlternatePhoneNumber",
 ];
 
 // Validation rules
@@ -89,7 +95,7 @@ function check(input) {
         input.closest(".field");
 
     const message =
-        rules[input.id](input.value);
+        validateField(input);
 
     field.classList.toggle(
         "invalid",
@@ -101,6 +107,31 @@ function check(input) {
     ).textContent = message;
 
     return !message;
+}
+
+function validateField(input) {
+    const basicMessage = rules[input.id](input.value);
+    if (basicMessage || !phoneFieldIds.includes(input.id)) return basicMessage;
+
+    const sharesNumber = phoneFieldIds.some((id) =>
+        id !== input.id &&
+        input.value.length === 10 &&
+        document.getElementById(id).value === input.value
+    );
+
+    return sharesNumber
+        ? "Use a number different from the other contact numbers."
+        : "";
+}
+
+function validateContactNumbers() {
+    phoneFieldIds.forEach((id) => {
+        const input = document.getElementById(id);
+        const field = input.closest(".field");
+        if (input.value.length === 10 || field.classList.contains("invalid")) {
+            check(input);
+        }
+    });
 }
 
 
@@ -118,6 +149,8 @@ document
                         /\D/g,
                         ""
                     ).slice(0, 10);
+
+                validateContactNumbers();
 
             }
         );
@@ -192,6 +225,8 @@ form.addEventListener(
             return;
         }
 
+        setLoading(true, "Checking your details", "This will only take a moment.");
+
         try {
             const availabilityResponse = await fetch(
                 `${API_URL}/api/registrations/check-contact?contactNumber=${encodeURIComponent(contactNumber.value.trim())}`
@@ -199,6 +234,7 @@ form.addEventListener(
             const availability = await readApiResponse(availabilityResponse);
 
             if (availabilityResponse.status === 409) {
+                setLoading(false);
                 showContactNumberError(duplicateContactMessage);
                 contactNumber.focus();
                 return;
@@ -211,6 +247,7 @@ form.addEventListener(
             }
         } catch (error) {
             console.error(error);
+            setLoading(false);
             showFormError(
                 error instanceof Error && error.message !== "Failed to fetch"
                     ? error.message
@@ -227,6 +264,8 @@ form.addEventListener(
 
 
         try {
+
+            setLoading(true, "Sending your registration", "Please keep this page open.");
 
             // Send data to backend
             const response =
@@ -256,6 +295,7 @@ form.addEventListener(
                     response.status === 409 &&
                     result.message === duplicateContactMessage
                 ) {
+                    setLoading(false);
                     showContactNumberError(duplicateContactMessage);
                     contactNumber.focus();
                     return;
@@ -265,6 +305,7 @@ form.addEventListener(
                     result.message ||
                     "Registration failed."
                 );
+                setLoading(false);
 
                 console.log(result);
 
@@ -273,6 +314,7 @@ form.addEventListener(
 
 
             // Registration successful
+            setLoading(true, "Registration confirmed", "Taking you to the confirmation page…");
             window.location.href =
                 "success.html";
 
@@ -280,6 +322,7 @@ form.addEventListener(
         } catch (error) {
 
             console.error(error);
+            setLoading(false);
 
             showFormError(error instanceof Error && error.message !== "Failed to fetch"
                 ? error.message
@@ -295,6 +338,36 @@ function showFormError(message) {
     error.textContent = message;
     error.classList.toggle("visible", Boolean(message));
 }
+
+function setLoading(active, title, description) {
+    const loader = document.getElementById("pageLoader");
+    const titleElement = document.getElementById("loadingTitle");
+    const descriptionElement = document.getElementById("loadingDescription");
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    if (title) titleElement.textContent = title;
+    if (description) descriptionElement.textContent = description;
+    loader.classList.toggle("is-hidden", !active);
+    loader.setAttribute("aria-hidden", String(!active));
+    form.setAttribute("aria-busy", String(active));
+    submitButton.disabled = active;
+}
+
+let initialLoadFinished = false;
+
+function finishInitialLoad() {
+    if (initialLoadFinished) return;
+    initialLoadFinished = true;
+    const main = document.querySelector("main");
+    main.setAttribute("aria-busy", "false");
+    setLoading(false);
+}
+
+window.addEventListener("load", () => {
+    window.setTimeout(finishInitialLoad, 220);
+}, { once: true });
+
+window.setTimeout(finishInitialLoad, 5000);
 
 function showContactNumberError(message) {
     const input = document.getElementById("contactNumber");

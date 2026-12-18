@@ -103,6 +103,25 @@ export async function createRegistration(
             });
         }
 
+        const phoneNumbers = [
+            ["contactNumber", contactNumber],
+            ["parentPhoneNumber", parentPhoneNumber],
+            ["parentAlternatePhoneNumber", parentAlternatePhoneNumber],
+        ] as const;
+        const seenPhoneNumbers = new Set<string>();
+        const duplicatePhone = phoneNumbers.find(([, number]) => {
+            if (seenPhoneNumbers.has(number)) return true;
+            seenPhoneNumbers.add(number);
+            return false;
+        });
+
+        if (duplicatePhone) {
+            return res.status(400).json({
+                field: duplicatePhone[0],
+                message: "Student, parent, and alternate contact numbers must all be different.",
+            });
+        }
+
         if (
             typeof department !== "string" ||
             !DEPARTMENTS.some((approvedDepartment) => approvedDepartment === department)
