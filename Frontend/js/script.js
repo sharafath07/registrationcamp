@@ -1,5 +1,19 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
+async function readApiResponse(response) {
+    const contentType = response.headers.get("content-type") || "";
+
+    if (!contentType.includes("application/json")) {
+        throw new Error(
+            response.ok
+                ? "The server returned an unexpected response. Please try again later."
+                : `The registration server returned an error (${response.status}). Please check the API deployment.`
+        );
+    }
+
+    return response.json();
+}
+
 const form = document.getElementById("regForm");
 const duplicateContactMessage =
     "This contact number is already registered. Please use a different number.";
@@ -173,11 +187,16 @@ form.addEventListener(
         const contactNumber =
             document.getElementById("contactNumber");
 
+        if (!API_URL) {
+            alert("Registration is not configured: the VITE_API_URL environment variable is missing.");
+            return;
+        }
+
         try {
             const availabilityResponse = await fetch(
                 `${API_URL}/api/registrations/check-contact?contactNumber=${encodeURIComponent(contactNumber.value.trim())}`
             );
-            const availability = await availabilityResponse.json();
+            const availability = await readApiResponse(availabilityResponse);
 
             if (availabilityResponse.status === 409) {
                 showContactNumberError(duplicateContactMessage);
@@ -227,8 +246,7 @@ form.addEventListener(
                 );
 
 
-            const result =
-                await response.json();
+            const result = await readApiResponse(response);
 
 
             // Backend returned an error
