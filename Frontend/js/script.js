@@ -51,6 +51,11 @@ const phoneFieldIds = [
     "parentPhoneNumber",
     "parentAlternatePhoneNumber",
 ];
+const phoneFieldLabels = {
+    contactNumber: "Student contact number",
+    parentPhoneNumber: "Parent's phone number",
+    parentAlternatePhoneNumber: "Parent's alternate phone number",
+};
 
 // Validation rules
 const rules = {
@@ -113,14 +118,15 @@ function validateField(input) {
     const basicMessage = rules[input.id](input.value);
     if (basicMessage || !phoneFieldIds.includes(input.id)) return basicMessage;
 
-    const sharesNumber = phoneFieldIds.some((id) =>
-        id !== input.id &&
-        input.value.length === 10 &&
-        document.getElementById(id).value === input.value
-    );
+    const currentIndex = phoneFieldIds.indexOf(input.id);
+    const previousDuplicate = phoneFieldIds
+        .slice(0, currentIndex)
+        .find((id) => document.getElementById(id).value === input.value);
 
-    return sharesNumber
-        ? "Use a number different from the other contact numbers."
+    // Report a conflict only on the later field, so the first valid number
+    // does not appear to be the source of the duplicate.
+    return previousDuplicate
+        ? `${phoneFieldLabels[input.id]} must be different from ${phoneFieldLabels[previousDuplicate].toLowerCase()}.`
         : "";
 }
 
@@ -301,6 +307,13 @@ form.addEventListener(
                     return;
                 }
 
+                if (response.status === 400 && result.field && phoneFieldLabels[result.field]) {
+                    setLoading(false);
+                    showFieldError(result.field, result.message || "Use a different contact number.");
+                    document.getElementById(result.field).focus();
+                    return;
+                }
+
                 showFormError(
                     result.message ||
                     "Registration failed."
@@ -370,7 +383,11 @@ window.addEventListener("load", () => {
 window.setTimeout(finishInitialLoad, 5000);
 
 function showContactNumberError(message) {
-    const input = document.getElementById("contactNumber");
+    showFieldError("contactNumber", message);
+}
+
+function showFieldError(fieldId, message) {
+    const input = document.getElementById(fieldId);
     const field = input.closest(".field");
 
     field.classList.add("invalid");
