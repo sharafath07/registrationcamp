@@ -1,6 +1,8 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
 const form = document.getElementById("regForm");
+const duplicateContactMessage =
+    "This contact number is already registered. Please use a different number.";
 
 const departments = [
     "Physics",
@@ -102,7 +104,7 @@ document
                     input.value.replace(
                         /\D/g,
                         ""
-                    );
+                    ).slice(0, 10);
 
             }
         );
@@ -168,6 +170,35 @@ form.addEventListener(
             return;
         }
 
+        const contactNumber =
+            document.getElementById("contactNumber");
+
+        try {
+            const availabilityResponse = await fetch(
+                `${API_URL}/api/registrations/check-contact?contactNumber=${encodeURIComponent(contactNumber.value.trim())}`
+            );
+            const availability = await availabilityResponse.json();
+
+            if (availabilityResponse.status === 409) {
+                showContactNumberError(duplicateContactMessage);
+                contactNumber.focus();
+                return;
+            }
+
+            if (!availabilityResponse.ok || !availability.available) {
+                throw new Error(
+                    availability.message || "Unable to check this contact number."
+                );
+            }
+        } catch (error) {
+            console.error(error);
+            alert(
+                error instanceof Error && error.message !== "Failed to fetch"
+                    ? error.message
+                    : "Unable to connect to the server."
+            );
+            return;
+        }
 
         // Get form data
         const data =
@@ -203,6 +234,15 @@ form.addEventListener(
             // Backend returned an error
             if (!response.ok) {
 
+                if (
+                    response.status === 409 &&
+                    result.message === duplicateContactMessage
+                ) {
+                    showContactNumberError(duplicateContactMessage);
+                    contactNumber.focus();
+                    return;
+                }
+
                 alert(
                     result.message ||
                     "Registration failed."
@@ -231,3 +271,11 @@ form.addEventListener(
 
     }
 );
+
+function showContactNumberError(message) {
+    const input = document.getElementById("contactNumber");
+    const field = input.closest(".field");
+
+    field.classList.add("invalid");
+    field.querySelector(".error").textContent = message;
+}
