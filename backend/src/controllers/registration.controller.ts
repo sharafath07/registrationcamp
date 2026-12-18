@@ -1,10 +1,13 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../config/prisma.js";
 import { DEPARTMENTS } from "../constants/departments.js";
-
-const DUPLICATE_CONTACT_MESSAGE =
-    "This contact number is already registered. Please use a different number.";
+import {
+    DUPLICATE_CONTACT_MESSAGE,
+    SAME_REGISTRATION_CONTACT_MESSAGE,
+    findDuplicateContactField,
+    normalizeContactNumber,
+} from "../utils/contact-number.js";
 
 async function contactNumberExists(contactNumber: string) {
     const [result] = await prisma.$queryRaw<{ exists: boolean }[]>(
@@ -12,7 +15,7 @@ async function contactNumberExists(contactNumber: string) {
             SELECT EXISTS (
                 SELECT 1
                 FROM "Registration"
-                WHERE BTRIM("contactNumber") = ${contactNumber}
+                WHERE REGEXP_REPLACE("contactNumber", '[^0-9]', '', 'g') = ${contactNumber}
             ) AS "exists"
         `
     );
@@ -24,12 +27,9 @@ export async function checkContactNumber(
     req: Request,
     res: Response
 ) {
-    const contactNumber =
-        typeof req.query.contactNumber === "string"
-            ? req.query.contactNumber.trim()
-            : "";
+    const contactNumber = normalizeContactNumber(req.query.contactNumber);
 
-    if (!/^[0-9]{10}$/.test(contactNumber)) {
+    if (!contactNumber) {
         return res.status(400).json({
             message: "Enter a 10-digit contact number.",
         });
@@ -72,20 +72,28 @@ export async function createRegistration(
         const fields = body as Record<string, unknown>;
         const fullName = typeof fields.fullName === "string" ? fields.fullName.trim() : "";
         const department = fields.department;
-        const contactNumber = typeof fields.contactNumber === "string" ? fields.contactNumber.trim() : "";
+        const rawContactNumber = typeof fields.contactNumber === "string" ? fields.contactNumber : "";
         const parentName = typeof fields.parentName === "string" ? fields.parentName.trim() : "";
-        const parentPhoneNumber = typeof fields.parentPhoneNumber === "string"
-            ? fields.parentPhoneNumber.trim()
-            : "";
-        const parentAlternatePhoneNumber = typeof fields.parentAlternatePhoneNumber === "string"
-            ? fields.parentAlternatePhoneNumber.trim()
+        const rawParentPhoneNumber = typeof fields.parentPhoneNumber === "string" ? fields.parentPhoneNumber : "";
+        const rawParentAlternatePhoneNumber = typeof fields.parentAlternatePhoneNumber === "string"
+            ? fields.parentAlternatePhoneNumber
             : "";
 
-        if (!fullName || !parentName || !contactNumber || !parentPhoneNumber || !parentAlternatePhoneNumber) {
+        if (
+            !fullName ||
+            !parentName ||
+            !rawContactNumber.trim() ||
+            !rawParentPhoneNumber.trim() ||
+            !rawParentAlternatePhoneNumber.trim()
+        ) {
             return res.status(400).json({
                 message: "All fields are required.",
             });
         }
+
+        const contactNumber = normalizeContactNumber(rawContactNumber);
+        const parentPhoneNumber = normalizeContactNumber(rawParentPhoneNumber);
+        const parentAlternatePhoneNumber = normalizeContactNumber(rawParentAlternatePhoneNumber);
 
         if (fullName.length < 2 || parentName.length < 2) {
             return res.status(400).json({
@@ -93,32 +101,22 @@ export async function createRegistration(
             });
         }
 
-        if (
-            !/^[0-9]{10}$/.test(contactNumber) ||
-            !/^[0-9]{10}$/.test(parentPhoneNumber) ||
-            !/^[0-9]{10}$/.test(parentAlternatePhoneNumber)
-        ) {
+        if (!contactNumber || !parentPhoneNumber || !parentAlternatePhoneNumber) {
             return res.status(400).json({
-                message: "All phone numbers must contain exactly 10 digits.",
+                message: "Enter valid 10-digit contact numbers. Spaces, parentheses, periods, and dashes are allowed.",
             });
         }
 
-        const phoneNumbers = [
-            ["contactNumber", contactNumber],
-            ["parentPhoneNumber", parentPhoneNumber],
-            ["parentAlternatePhoneNumber", parentAlternatePhoneNumber],
-        ] as const;
-        const seenPhoneNumbers = new Set<string>();
-        const duplicatePhone = phoneNumbers.find(([, number]) => {
-            if (seenPhoneNumbers.has(number)) return true;
-            seenPhoneNumbers.add(number);
-            return false;
-        });
+        const duplicatePhoneField = findDuplicateContactField(
+            contactNumber,
+            parentPhoneNumber,
+            parentAlternatePhoneNumber
+        );
 
-        if (duplicatePhone) {
+        if (duplicatePhoneField) {
             return res.status(400).json({
-                field: duplicatePhone[0],
-                message: "Student, parent, and alternate contact numbers must all be different.",
+                field: duplicatePhoneField,
+                message: SAME_REGISTRATION_CONTACT_MESSAGE,
             });
         }
 

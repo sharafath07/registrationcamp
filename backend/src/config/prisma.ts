@@ -5,8 +5,11 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client.js";
 
 
-const connectionString =
-    process.env.DATABASE_URL!;
+const configuredConnectionString = process.env.DATABASE_URL!;
+const connectionString = configuredConnectionString.replace(
+    /([?&])sslmode=require(?=(&|$))/i,
+    "$1sslmode=verify-full"
+);
 
 
 const adapter =
