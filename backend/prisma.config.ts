@@ -2,13 +2,17 @@ import "dotenv/config";
 
 import { defineConfig } from "prisma/config";
 
-const migrationDatabaseUrl = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+const migrationDatabaseUrl =
+  process.env.DIRECT_URL ??
+  process.env.DATABASE_URL_UNPOOLED ??
+  process.env.DATABASE_URL;
+const isMigrationCommand = process.argv.some((argument) => argument === "migrate");
 
 if (!migrationDatabaseUrl) {
-  throw new Error("Set DIRECT_URL to Neon’s direct, non-pooled connection string before running Prisma migrations.");
+  throw new Error("Set DATABASE_URL before running Prisma commands.");
 }
 
-if (new URL(migrationDatabaseUrl).hostname.includes("-pooler.")) {
+if (isMigrationCommand && new URL(migrationDatabaseUrl).hostname.includes("-pooler.")) {
   throw new Error("Prisma migrations require Neon’s direct endpoint. Set DIRECT_URL to a host without '-pooler'.");
 }
 

@@ -11,7 +11,7 @@ services:
         value: 22
       - key: DATABASE_URL
         sync: false
-      - key: DIRECT_URL
+      - key: DATABASE_URL_UNPOOLED
         sync: false
       - key: FRONTEND_URL
         value: https://registrationcamp.vercel.app
